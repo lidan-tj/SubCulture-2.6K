@@ -1,0 +1,1056 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "equivalentProperty": "wd:P1628",
+    "samplingRate": "cr:samplingRate",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "wd": "https://www.wikidata.org/wiki/"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "SubCulture-2.6K",
+  "description": "2,610 Stable-Diffusion-generated image\u2013prompt pairs spanning six visual subcultures (Cottagecore, Cyberpunk, Dark Academia, Goblincore, Synthwave, Y2K), released as an audit instrument for measuring how deployed aesthetic predictors in T2I pipelines differ in their preferences across subcultural visual languages. Released with dominant-color palettes (K-means / LAB), CLIP ViT-L/14 embeddings, per-image scores from four deployed aesthetic predictors (LAION-Aesthetics V2, PickScore, ImageReward, HPS-v2), thirteen interpretable per-image features (saturation, luminance, colorfulness, palette diversity, Laplacian variance, edge density, local-contrast std, bytes-per-pixel, aspect ratio, face count), and an automated + manually-reviewed NSFW/slur scan over all prompts.",
+  "url": "https://huggingface.co/datasets/kiwili/subculture-2.6k",
+  "version": "1.0.0",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "citeAs": "@inproceedings{subculture2626,\n  title={Beyond a Single Score: An Audit of Aesthetic Evaluation in Text-to-Image Pipelines Across Subcultural Visual Languages},\n  author={[ANON for review]},\n  booktitle={NeurIPS 2026 Evaluations and Datasets Track},\n  year={2026}\n}",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "[ANON for review]"
+  },
+  "datePublished": "2026-05-05",
+  "keywords": [
+    "text-to-image evaluation",
+    "aesthetic predictors",
+    "subcultural visual languages",
+    "evaluation as object of study",
+    "LAION-Aesthetics audit",
+    "PickScore",
+    "ImageReward",
+    "HPS-v2",
+    "CLIP",
+    "Stable Diffusion",
+    "Cottagecore",
+    "Cyberpunk",
+    "Dark Academia",
+    "Goblincore",
+    "Synthwave",
+    "Y2K"
+  ],
+  "isLiveDataset": false,
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "clip-metadata",
+      "name": "clip_metadata.csv",
+      "description": "Canonical image manifest. One row per image; columns: index, filename, subculture, relative_path. The (filename, subculture) tuple is the canonical join key \u2014 filenames repeat across subculture folders.",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/clip_metadata.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "85d4843c0beec007c456ed07a8f112449c834c0d3c2f176f8d380b4945aab30c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "clip-embeddings",
+      "name": "clip_embeddings.npy",
+      "description": "CLIP ViT-L/14 (OpenAI weights) per-image embeddings, fp32, shape (2610, 768), row-aligned with clip_metadata.csv.",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/clip_embeddings.npy",
+      "encodingFormat": "application/octet-stream",
+      "sha256": "9120457df9e5ca90b601acda6f47f4aabed5acb23fd82f0a8e608d60aa241d74"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "image-files",
+      "name": "images",
+      "description": "JPEG image files, 2,610 total, organized into six subdirectories by subculture.",
+      "encodingFormat": "image/jpeg",
+      "includes": "data/images/*/*.jpg"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "color-analyses",
+      "name": "color_analysis",
+      "description": "K-means dominant-color extraction, k=5, in CIE LAB color space; one JSON per subculture.",
+      "encodingFormat": "application/json",
+      "includes": "data/color_analysis/*.json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "prompts-with-flags",
+      "name": "prompts_with_flags.csv",
+      "description": "Per-image prompt with NSFW/slur scan tags. Columns: filename, subculture, prompt, image_uuid, dimensions_bytes, source_txt, is_nsfw, is_slur, flagged_terms, manual_review_outcome, manual_review_note.",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/prompts/prompts_with_flags.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "31405cfa9bbba98d4d24087f23656075637bb8ae47494d61adbece7ce7a0aead"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "scores-laion",
+      "name": "scores_laion_v2.csv",
+      "description": "LAION-Aesthetics V2 scores, scale 1\u201310. Checkpoint: christophschuhmann/improved-aesthetic-predictor (sac+logos+ava1-l14-linearMSE.pth).",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/scores/scores_laion_v2.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "023f6bd6b0148d25bcce239291f3bbd26b7a9324d21b96b4ccea5b17f27b9f68"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "scores-pick",
+      "name": "scores_pickscore.csv",
+      "description": "PickScore logits. Checkpoint: yuvalkirstain/PickScore_v1, commit a4e4367c6dfa7288a00c550414478f865b875800.",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/scores/scores_pickscore.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "3090dc11edd50b5db8d40c09d026474fa0c1457b4b06fdd00bcc51d650b38bf2"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "scores-ir",
+      "name": "scores_image_reward.csv",
+      "description": "ImageReward (BLIP-based reward model) scores, ~N(0,1) centred. Checkpoint: THUDM/ImageReward, commit 5736be03b2652728fb87788c9797b0570450ab72.",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/scores/scores_image_reward.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "4ff22d1d0a5e0ea2be892579be0f904739d61f3b65f502f1796ad9b5e5a8cb3f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "scores-hps",
+      "name": "scores_hps_v2.csv",
+      "description": "HPS-v2 scores (CLIP-H/14, pairwise-preference fine-tune on HPD-v2). Checkpoint: xswu/HPSv2, commit 697403c78157020a1ae59d23f111aa58ced35b0a.",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/scores/scores_hps_v2.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "5b4b2e2b1dab6cd881fd3542f5316b55d0a26c6fb91a5dd94648bf74765464f6"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "interpretable-features",
+      "name": "interpretable_features.csv",
+      "description": "Thirteen interpretable per-image features used in the \u00a75.4 regression: sat_mean, sat_std, lum_mean, lum_std, colorfulness, palette_diversity, palette_top_pct, laplacian_var, edge_density, local_contrast_std, bytes_per_pixel, aspect_ratio, face_count.",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/interpretable_features.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "0e944e189dd1afbf42c469b42f557ab3266f1796eb5b9a5a26d0f21197338bb2"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "nsfw-scan-report",
+      "name": "nsfw_scan_report.json",
+      "description": "Structured report from the prompt content scan. Records wordlist provenance, per-subculture flag counts, top-flagged terms, and the manual-review outcome (0 confirmed adult content, 1 borderline retained with explicit tag, 2 LDNOOBW false positives).",
+      "contentUrl": "https://huggingface.co/datasets/kiwili/subculture-2.6k/resolve/main/data/prompts/nsfw_scan_report.json",
+      "encodingFormat": "application/json",
+      "sha256": "a23a801164dc3a0776b861232dd845058a4a522a6f8af2656e4cee19c59b85f9"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "manifest",
+      "name": "Manifest",
+      "description": "Canonical image manifest. Primary table \u2014 every other RecordSet's `index` column joins back here. The (filename, subculture) tuple is the human-readable join key.",
+      "key": [
+        {
+          "@id": "manifest/index"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "manifest/index",
+          "name": "index",
+          "description": "Global ordinal index (0-2609), row-aligned with clip_embeddings.npy.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "clip-metadata"
+            },
+            "extract": {
+              "column": "index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "manifest/filename",
+          "name": "filename",
+          "description": "Image file name, e.g. image_42.jpg. Filenames repeat across subculture folders.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "clip-metadata"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "manifest/subculture",
+          "name": "subculture",
+          "description": "One of: cottagecore, cyberpunk, dark_academia, goblincore, synthwave, y2k.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "clip-metadata"
+            },
+            "extract": {
+              "column": "subculture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "manifest/relative_path",
+          "name": "relative_path",
+          "description": "Image path relative to dataset root.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "clip-metadata"
+            },
+            "extract": {
+              "column": "relative_path"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "prompts",
+      "name": "Prompts",
+      "description": "Per-image prompt and content-scan tags. Joins to Manifest on (filename, subculture).",
+      "key": [
+        {
+          "@id": "prompts/filename"
+        },
+        {
+          "@id": "prompts/subculture"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/filename",
+          "name": "filename",
+          "description": "Joins to manifest/filename + manifest/subculture (composite key).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/subculture",
+          "name": "subculture",
+          "description": "Joins to manifest/subculture.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "subculture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/prompt",
+          "name": "prompt",
+          "description": "Original source prompt that generated the image.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "prompt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/image_uuid",
+          "name": "image_uuid",
+          "description": "Source image UUID.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "image_uuid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/is_nsfw",
+          "name": "is_nsfw",
+          "description": "Automated LDNOOBW flag. Manual review confirmed 0 of 3 flags contain adult content; see manual_review_outcome.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "is_nsfw"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/is_slur",
+          "name": "is_slur",
+          "description": "Automated curated-slur-list flag.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "is_slur"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/flagged_terms",
+          "name": "flagged_terms",
+          "description": "Semicolon-joined list of matched wordlist entries (empty if none).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "flagged_terms"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/manual_review_outcome",
+          "name": "manual_review_outcome",
+          "description": "One of: empty, false_positive, borderline.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "manual_review_outcome"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "prompts/manual_review_note",
+          "name": "manual_review_note",
+          "description": "Reviewer's prose note explaining the outcome.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "prompts-with-flags"
+            },
+            "extract": {
+              "column": "manual_review_note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "scores-laion-rs",
+      "name": "ScoresLaionV2",
+      "description": "LAION-Aesthetics V2 score per image. Joins to Manifest on `index`.",
+      "key": [
+        {
+          "@id": "scores-laion-rs/index"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "scores-laion-rs/index",
+          "name": "index",
+          "description": "Joins to manifest/index.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "scores-laion"
+            },
+            "extract": {
+              "column": "index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-laion-rs/filename",
+          "name": "filename",
+          "description": "Convenience join column \u2014 also matches manifest.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-laion"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-laion-rs/subculture",
+          "name": "subculture",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-laion"
+            },
+            "extract": {
+              "column": "subculture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-laion-rs/score",
+          "name": "score",
+          "description": "LAION-Aesthetics V2 score (1\u201310).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "scores-laion"
+            },
+            "extract": {
+              "column": "score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "scores-pickscore-rs",
+      "name": "ScoresPickScore",
+      "description": "PickScore logit per image. Joins to Manifest on `index`.",
+      "key": [
+        {
+          "@id": "scores-pickscore-rs/index"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "scores-pickscore-rs/index",
+          "name": "index",
+          "description": "Joins to manifest/index.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "scores-pick"
+            },
+            "extract": {
+              "column": "index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-pickscore-rs/filename",
+          "name": "filename",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-pick"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-pickscore-rs/subculture",
+          "name": "subculture",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-pick"
+            },
+            "extract": {
+              "column": "subculture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-pickscore-rs/score",
+          "name": "score",
+          "description": "PickScore logit (unbounded; ~0\u201330 typical).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "scores-pick"
+            },
+            "extract": {
+              "column": "score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "scores-imagereward-rs",
+      "name": "ScoresImageReward",
+      "description": "ImageReward score per image. Joins to Manifest on `index`.",
+      "key": [
+        {
+          "@id": "scores-imagereward-rs/index"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "scores-imagereward-rs/index",
+          "name": "index",
+          "description": "Joins to manifest/index.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "scores-ir"
+            },
+            "extract": {
+              "column": "index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-imagereward-rs/filename",
+          "name": "filename",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-ir"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-imagereward-rs/subculture",
+          "name": "subculture",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-ir"
+            },
+            "extract": {
+              "column": "subculture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-imagereward-rs/score",
+          "name": "score",
+          "description": "ImageReward score (~N(0,1), unbounded).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "scores-ir"
+            },
+            "extract": {
+              "column": "score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "scores-hpsv2-rs",
+      "name": "ScoresHPSv2",
+      "description": "HPS-v2 score per image. Joins to Manifest on `index`.",
+      "key": [
+        {
+          "@id": "scores-hpsv2-rs/index"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "scores-hpsv2-rs/index",
+          "name": "index",
+          "description": "Joins to manifest/index.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "scores-hps"
+            },
+            "extract": {
+              "column": "index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-hpsv2-rs/filename",
+          "name": "filename",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-hps"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-hpsv2-rs/subculture",
+          "name": "subculture",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "scores-hps"
+            },
+            "extract": {
+              "column": "subculture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "scores-hpsv2-rs/score",
+          "name": "score",
+          "description": "HPS-v2 score (small positive scalar).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "scores-hps"
+            },
+            "extract": {
+              "column": "score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "interpretable-rs",
+      "name": "InterpretableFeatures",
+      "description": "Thirteen interpretable per-image features used in the \u00a75.4 regression. Joins to Manifest on `index`.",
+      "key": [
+        {
+          "@id": "interpretable-rs/index"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/index",
+          "name": "index",
+          "description": "Joins to manifest/index.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/filename",
+          "name": "filename",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "filename"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/subculture",
+          "name": "subculture",
+          "description": "Convenience join column.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "subculture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/sat_mean",
+          "name": "sat_mean",
+          "description": "Mean HSV saturation (0..1).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "sat_mean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/sat_std",
+          "name": "sat_std",
+          "description": "Standard deviation of HSV saturation.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "sat_std"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/lum_mean",
+          "name": "lum_mean",
+          "description": "Mean HSV value (luminance proxy).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "lum_mean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/lum_std",
+          "name": "lum_std",
+          "description": "Standard deviation of HSV value.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "lum_std"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/colorfulness",
+          "name": "colorfulness",
+          "description": "Hasler & S\u00fcsstrunk (2003) image-colorfulness metric.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "colorfulness"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/palette_diversity",
+          "name": "palette_diversity",
+          "description": "Maximum pairwise CIEDE2000 across the 5 dominant LAB colors.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "palette_diversity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/palette_top_pct",
+          "name": "palette_top_pct",
+          "description": "Percentage of pixels claimed by the dominant color.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "palette_top_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/laplacian_var",
+          "name": "laplacian_var",
+          "description": "Variance of the Laplacian of grayscale (sharpness proxy).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "laplacian_var"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/edge_density",
+          "name": "edge_density",
+          "description": "Fraction of pixels marked by Canny(50,150).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "edge_density"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/local_contrast_std",
+          "name": "local_contrast_std",
+          "description": "Std of a 5x5 local-contrast map.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "local_contrast_std"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/bytes_per_pixel",
+          "name": "bytes_per_pixel",
+          "description": "JPEG file size divided by W*H \u2014 production-density proxy.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "bytes_per_pixel"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/aspect_ratio",
+          "name": "aspect_ratio",
+          "description": "Width / height.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "aspect_ratio"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "interpretable-rs/face_count",
+          "name": "face_count",
+          "description": "OpenCV Haar-cascade frontal-face detection count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "interpretable-features"
+            },
+            "extract": {
+              "column": "face_count"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "Imagery and prompts were retrieved from a public text-to-image search platform between May and June 2025. For each of the six target subcultures we issued the subculture name as a query string and paginated through results, deduplicating on source image UUID. Six duplicate downloads in Dark Academia were removed during initial dedup. Final N = 2,610 across the six folders.",
+  "rai:dataCollectionType": [
+    "scraped"
+  ],
+  "rai:dataCollectionTimeframeStart": "2025-05-01",
+  "rai:dataCollectionTimeframeEnd": "2025-06-30",
+  "rai:dataCollectionRawData": "Raw image JPEGs are part of the release. Raw prompt text is preserved both in per-subculture combined-prompts files (data/prompts/combined_prompts_<sub>_*.txt) and in the unified prompts_with_flags.csv. Color, CLIP, score, and feature artifacts are stored as separate files; no information is lost relative to the raw image.",
+  "rai:dataAnnotationProtocol": "No human aesthetic ratings are part of this release. The only label per instance is the *subculture* assigned by the keyword query that retrieved the image from the source platform. The label is treated as an audit anchor (\"this image was surfaced as representative of subculture X\") rather than as a ground-truth aesthetic categorization. Aesthetic scores attached to each image are model-generated by four deployed predictors (LAION-Aesthetics V2, PickScore, ImageReward, HPS-v2), each pinned to a specific HuggingFace commit hash for reproducibility (see Appendix I).",
+  "rai:dataAnnotationAnalysis": "Per-image scores from four predictors permit cross-scorer comparison; no aggregation across human raters was performed (no human raters were used).",
+  "rai:dataPreprocessingProtocol": [
+    "Deduplication on source image UUID; 6 dark-academia duplicates removed.",
+    "Color extraction via K-means clustering in CIE LAB space, k=5, on 150x150 resized inputs.",
+    "CLIP ViT-L/14 embedding extraction (OpenAI weights) via open_clip; raw (un-normalized) fp32 vectors saved.",
+    "Aesthetic scoring via four deployed predictors with pinned checkpoint commits; each scorer's run records a sidecar JSON with checkpoint hash, device, library versions, and score-summary statistics.",
+    "Filename\u2194prompt mapping reconstruction from combined-prompts files via byte-size matching with ordinal-alignment fallback (100% coverage on all 2,610 images).",
+    "Interpretable-feature extraction (13 features per image) for the \u00a75.4 regression.",
+    "NSFW + slur scanning using LDNOOBW (403 terms) plus a curated identity-slur list, with manual review of all automated flags."
+  ],
+  "rai:dataUseCases": [
+    "Auditing deployed aesthetic predictors for cultural / subcultural neutrality (the principal use case).",
+    "Cross-predictor comparison of evaluation metrics in T2I pipelines.",
+    "Studies of color and palette structure across visual subcultures.",
+    "Pedagogical material on dataset-evaluation methodology and audit design.",
+    "Future extension: adding non-Anglosphere subcultures, additional generators, additional scorers, and human-rated reference imagery."
+  ],
+  "rai:dataLimitations": [
+    "Single generator family. Generator-specific preferences cannot be ruled out and likely change with newer models (SDXL, SD3, FLUX, Midjourney).",
+    "Western, English-language subcultures only. Conclusions about non-Anglosphere subcultural aesthetics (J-fashion, K-aesthetics, regional African aesthetics, etc.) are not supported by this dataset.",
+    "All four audited scorers share representational lineage from CLIP or BLIP. Conclusions about non-CLIP-family aesthetic scorers are not supported.",
+    "Search-popularity bias: the corpus reflects imagery that the source platform's search ranking elevated for the query, not a uniform sample of SD-output behaviour.",
+    "No human-rating validation: we do not pair images with subculture-community-member aesthetic ratings.",
+    "Generator-induced confound on Y2K specifically: we cannot fully disentangle metric bias against Y2K from generator-output-quality differences for Y2K, since LAION-2B-aesthetic already shaped what Stable Diffusion learned for Y2K-like prompts."
+  ],
+  "rai:dataBiases": [
+    "Search-popularity weighting: imagery is biased toward the source platform's surface-ranking algorithm.",
+    "Anglosphere-aesthetic framing: subculture vocabularies represent online English-language communities.",
+    "Generator bias: all imagery is from one generator family.",
+    "Score bias is the *object of study*: the cross-subcultural score differences this dataset surfaces are documented in \u00a75 of the accompanying paper as the dataset's central finding."
+  ],
+  "rai:personalSensitiveInformation": "No human subjects. All images are AI-generated; no person depicted is real. Source usernames and other prompt-author-identifying metadata were not preserved during collection; only prompt text is retained. The dataset contains no PII.",
+  "rai:dataSocialImpact": "The intended impact is to make visible how deployed aesthetic predictors treat different subcultural visual languages, and to enable other groups to audit similar evaluation infrastructure for cultural preference orderings. The principal risk we identified is that the dataset could be used to *reproduce* the very taste hierarchies it documents (e.g., training a generator to fit LAION-Aesthetics's preferences). Section 5 of the accompanying paper is structured to make this risk explicit. The released CC-BY-NC-SA 4.0 license restricts commercial repackaging, and the Datasheet (Appendix G) explicitly identifies tasks for which the dataset should not be used.",
+  "rai:dataReleaseMaintenancePlan": "Versioned release on HuggingFace Datasets Hub; v1.0 is the paper-of-record version, permanently pinned by commit hash. Future versions will incorporate errata, additional scorers as they become deployed, and methodological extensions. Older versions remain accessible via HuggingFace's commit history. Issue tracker on the project's GitHub repository accepts erratum reports and contribution proposals.",
+  "rai:dataReleaseRegulatoryCompliance": "No regulatory restrictions known. License: CC-BY-NC-SA 4.0.",
+  "rai:hasSyntheticData": true,
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "sc:Dataset",
+      "name": "Source text-to-image search corpus",
+      "description": "Source of the 2,610 image–prompt pairs. Retrieved between 2025-05-01 and 2025-06-30; one query per target subculture, paginated and de-duplicated on source image UUID."
+    },
+    {
+      "@type": "sc:SoftwareApplication",
+      "name": "Stable Diffusion",
+      "description": "Generator family that produced all images during the collection window. All images in the dataset are SD-generated; no real photographs."
+    },
+    {
+      "@type": "sc:Dataset",
+      "name": "LAION-2B-en (and LAION-2B-en-aesthetic subset)",
+      "url": "https://laion.ai/blog/laion-5b/",
+      "description": "Upstream training corpus that shaped Stable Diffusion's aesthetic priors. Relevant context for the audit conclusions in §5 of the accompanying paper."
+    },
+    {
+      "@type": "sc:SoftwareApplication",
+      "name": "LAION-Aesthetics V2 predictor",
+      "url": "https://huggingface.co/christophschuhmann/improved-aesthetic-predictor",
+      "description": "One of four audited aesthetic predictors. Per-image scores are included as a derived artifact. Checkpoint: sac+logos+ava1-l14-linearMSE.pth."
+    },
+    {
+      "@type": "sc:SoftwareApplication",
+      "name": "PickScore v1",
+      "url": "https://huggingface.co/yuvalkirstain/PickScore_v1",
+      "description": "Audited predictor. Per-image logits included. Pinned commit a4e4367c6dfa7288a00c550414478f865b875800."
+    },
+    {
+      "@type": "sc:SoftwareApplication",
+      "name": "ImageReward",
+      "url": "https://huggingface.co/THUDM/ImageReward",
+      "description": "Audited predictor. Per-image scores included. Pinned commit 5736be03b2652728fb87788c9797b0570450ab72."
+    },
+    {
+      "@type": "sc:SoftwareApplication",
+      "name": "HPS-v2",
+      "url": "https://huggingface.co/xswu/HPSv2",
+      "description": "Audited predictor. Per-image scores included. Pinned commit 697403c78157020a1ae59d23f111aa58ced35b0a."
+    },
+    {
+      "@type": "sc:SoftwareApplication",
+      "name": "OpenAI CLIP ViT-L/14",
+      "url": "https://huggingface.co/openai/clip-vit-large-patch14",
+      "description": "Used (via open_clip) to extract the per-image fp32 embeddings shipped in clip_embeddings.npy."
+    },
+    {
+      "@type": "sc:CreativeWork",
+      "name": "LDNOOBW wordlist",
+      "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words",
+      "description": "403-term wordlist used as one input to the automated NSFW prompt scan."
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "sc:CreateAction",
+    "name": "SubCulture-2.6K construction pipeline",
+    "description": "Dataset assembled by (1) querying a source text-to-image search platform for each of six subculture names and paginating through results, dedup-on-UUID; (2) extracting per-image dominant-color palettes via K-means in CIE LAB (k=5, on 150x150 inputs); (3) extracting CLIP ViT-L/14 embeddings (raw fp32, OpenAI weights via open_clip); (4) scoring every image with four deployed aesthetic predictors at pinned checkpoint commits; (5) computing 13 interpretable per-image visual features (saturation, luminance, colorfulness, palette diversity, Laplacian variance, edge density, local-contrast std, bytes-per-pixel, aspect ratio, face count, etc.); (6) running an NSFW + identity-slur scan over all prompts (LDNOOBW + curated slur list) with manual review of every automated flag. Scoring, feature-extraction, and scan modules are released in the accompanying code repository."
+  }
+}
